@@ -20,7 +20,7 @@
         <div class="row g-4">
             <div class="col-md-4 text-center">
                 @if ($film->gambar)
-                    <img src="{{ asset('storage/' . $film->gambar) }}" alt="{{ $film->judul }}" class="img-fluid rounded-3 shadow-sm" style="max-height: 340px; object-fit: cover;">
+                    <img src="{{ $film->poster_url }}" alt="{{ $film->judul }}" class="img-fluid rounded-3 shadow-sm" style="max-height: 340px; object-fit: cover;">
                 @else
                     <div class="bg-light rounded-3 d-flex flex-column align-items-center justify-content-center text-muted" style="height: 280px;">
                         <i class="bi bi-camera-reels fs-1 mb-2"></i>

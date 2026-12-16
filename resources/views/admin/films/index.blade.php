@@ -38,7 +38,7 @@
                             <td><span class="badge bg-secondary">{{ $film->id_film }}</span></td>
                             <td>
                                 @if ($film->gambar)
-                                    <img src="{{ asset('storage/' . $film->gambar) }}" alt="{{ $film->judul }}" class="rounded" style="width: 50px; height: 68px; object-fit: cover;">
+                                    <img src="{{ $film->poster_url }}" alt="{{ $film->judul }}" class="rounded" style="width: 50px; height: 68px; object-fit: cover;">
                                 @else
                                     <span class="text-muted small">Tidak ada</span>
                                 @endif

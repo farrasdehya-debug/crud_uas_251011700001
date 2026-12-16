@@ -80,7 +80,7 @@
                     <label class="form-label fw-semibold">Poster Saat Ini</label>
                     <div>
                         @if ($film->gambar)
-                            <img id="previewGambar" src="{{ asset('storage/' . $film->gambar) }}" alt="{{ $film->judul }}" class="img-thumbnail" style="max-height: 150px;">
+                            <img id="previewGambar" src="{{ $film->poster_url }}" alt="{{ $film->judul }}" class="img-thumbnail" style="max-height: 150px;">
                         @else
                             <img id="previewGambar" src="#" alt="Preview" class="img-thumbnail d-none" style="max-height: 150px;">
                             <span id="noPosterText" class="text-muted small">Belum ada poster</span>
