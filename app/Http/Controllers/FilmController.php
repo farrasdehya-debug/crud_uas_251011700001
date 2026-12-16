@@ -97,7 +97,10 @@ class FilmController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('films', 'public');
+            $file = $request->file('gambar');
+            $filename = $file->hashName();
+            $file->move(public_path('images/films'), $filename);
+            $validated['gambar'] = 'films/' . $filename;
         }
 
         Film::create($validated);
@@ -149,10 +152,13 @@ class FilmController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            if ($film->gambar && Storage::disk('public')->exists($film->gambar)) {
-                Storage::disk('public')->delete($film->gambar);
+            if ($film->gambar && file_exists(public_path('images/' . $film->gambar))) {
+                @unlink(public_path('images/' . $film->gambar));
             }
-            $validated['gambar'] = $request->file('gambar')->store('films', 'public');
+            $file = $request->file('gambar');
+            $filename = $file->hashName();
+            $file->move(public_path('images/films'), $filename);
+            $validated['gambar'] = 'films/' . $filename;
         } else {
             unset($validated['gambar']);
         }
@@ -168,8 +174,8 @@ class FilmController extends Controller
      */
     public function destroy(Film $film): RedirectResponse
     {
-        if ($film->gambar && Storage::disk('public')->exists($film->gambar)) {
-            Storage::disk('public')->delete($film->gambar);
+        if ($film->gambar && file_exists(public_path('images/' . $film->gambar))) {
+            @unlink(public_path('images/' . $film->gambar));
         }
 
         $film->delete();
