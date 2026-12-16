@@ -11,6 +11,9 @@ Route::get('/katalog', [FilmController::class, 'katalog'])->name('katalog');
 // Fallback untuk menyajikan file storage jika symlink public/storage tidak tersedia (mis. di Wasmer)
 Route::get('/storage/{path}', function (string $path) {
     $fullPath = storage_path('app/public/' . $path);
+    if (! file_exists($fullPath)) {
+        $fullPath = public_path('images/' . $path);
+    }
     abort_unless(file_exists($fullPath), 404);
     return response()->file($fullPath);
 })->where('path', '.*');
