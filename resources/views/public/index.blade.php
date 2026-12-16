@@ -53,7 +53,7 @@
                     <div class="col-sm-6 col-lg-3">
                         <div class="card film-card h-100 shadow-sm">
                             @if ($film->gambar)
-                                <img src="{{ asset('storage/' . $film->gambar) }}" alt="{{ $film->judul }}" class="film-poster">
+                                <img src="{{ $film->poster_url }}" alt="{{ $film->judul }}" class="film-poster">
                             @else
                                 <div class="film-poster-placeholder">
                                     <i class="bi bi-camera-reels display-4 mb-2"></i>
@@ -82,7 +82,7 @@
                                         data-sutradara="{{ $film->sutradara }}"
                                         data-tahun="{{ $film->tahun_rilis }}"
                                         data-sinopsis="{{ $film->sinopsis ?? 'Tidak ada sinopsis.' }}"
-                                        data-gambar="{{ $film->gambar ? asset('storage/' . $film->gambar) : '' }}">
+                                        data-gambar="{{ $film->poster_url ?? '' }}">
                                     <i class="bi bi-eye me-1"></i> Lihat Detail
                                 </button>
                             </div>

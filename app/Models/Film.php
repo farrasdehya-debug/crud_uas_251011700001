@@ -18,4 +18,17 @@ class Film extends Model
         'tahun_rilis',
         'sinopsis',
     ];
+
+    public function getPosterUrlAttribute(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+
+        if (file_exists(public_path('images/' . $this->gambar))) {
+            return asset('images/' . $this->gambar);
+        }
+
+        return asset('storage/' . $this->gambar);
+    }
 }
